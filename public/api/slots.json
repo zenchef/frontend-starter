@@ -1,0 +1,14 @@
+{
+  "date": "2026-04-15",
+  "slots": [
+    { "time": "12:00", "period": "lunch", "available": true, "covers": 4 },
+    { "time": "12:30", "period": "lunch", "available": true, "covers": 2 },
+    { "time": "13:00", "period": "lunch", "available": false, "covers": 0 },
+    { "time": "13:30", "period": "lunch", "available": true, "covers": 6 },
+    { "time": "19:00", "period": "dinner", "available": true, "covers": 6 },
+    { "time": "19:30", "period": "dinner", "available": true, "covers": 4 },
+    { "time": "20:00", "period": "dinner", "available": true, "covers": 2 },
+    { "time": "20:30", "period": "dinner", "available": false, "covers": 0 },
+    { "time": "21:00", "period": "dinner", "available": true, "covers": 4 }
+  ]
+}
