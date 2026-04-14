@@ -1,34 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Starter
 
-## Getting Started
+A minimal Next.js + TypeScript project.
 
-First, run the development server:
+## Setup
+
+Make sure you have **Node.js >= 20** and **pnpm** installed.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone git@github.com:zenchef/frontend-starter.git
+cd frontend-starter
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) — you should see the app running.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verify your setup
 
-## Learn More
+```bash
+./check-setup.sh
+```
 
-To learn more about Next.js, take a look at the following resources:
+This checks that Node, pnpm, and the dev server all work correctly.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## What's included
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Next.js 15 with App Router and TypeScript
+- A mock API route at `/api/slots?date=2026-04-15` that returns restaurant availability data
+- An empty `app/page.tsx` as your starting point
 
-## Deploy on Vercel
+## API Reference
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**GET** `/api/slots?date=YYYY-MM-DD`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Returns available time slots for a given date:
+
+```json
+{
+  "date": "2026-04-15",
+  "slots": [
+    { "time": "12:00", "period": "lunch", "available": true, "covers": 4 },
+    { "time": "12:30", "period": "lunch", "available": true, "covers": 2 },
+    { "time": "13:00", "period": "lunch", "available": false, "covers": 0 },
+    { "time": "19:00", "period": "dinner", "available": true, "covers": 6 },
+    { "time": "20:00", "period": "dinner", "available": true, "covers": 2 }
+  ]
+}
+```

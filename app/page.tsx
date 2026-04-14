@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
+    <main style={{ padding: "2rem" }}>
+      <p>Build the restaurant availability picker here.</p>
     </main>
   );
 }
